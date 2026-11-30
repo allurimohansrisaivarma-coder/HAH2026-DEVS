@@ -103,9 +103,9 @@ export default async function TeacherCourse({ params }: { params: Promise<{ id: 
           <section className="card overflow-hidden">
             <div className="border-b border-line px-4 py-3">
               <h2 className="font-display font-bold">Class standings</h2>
-              <p className="text-xs text-muted">Teacher view (nicknames)</p>
+              <p className="text-xs text-muted">Teacher view: real names (students only see nicknames)</p>
             </div>
-            <Leaderboard rows={computeStandings(db, course.id)} theme={theme} />
+            <Leaderboard rows={computeStandings(db, course.id)} theme={theme} teacherView />
           </section>
         </div>
       </div>

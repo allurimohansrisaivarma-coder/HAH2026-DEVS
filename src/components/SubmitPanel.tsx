@@ -1,15 +1,25 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { submitWork, type SubmitState } from "@/app/actions";
 import { DrivePickerButton } from "./DrivePicker";
 
 export function SubmitPanel({ assignmentId, existingText }: { assignmentId: string; existingText?: string }) {
   const [state, action, pending] = useActionState<SubmitState, FormData>(submitWork, {});
   const [fileName, setFileName] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // Clear the attached file after a successful submit
+  useEffect(() => {
+    if (state.ok) {
+      setFileName("");
+      const input = formRef.current?.querySelector<HTMLInputElement>('input[type="file"]');
+      if (input) input.value = "";
+    }
+  }, [state]);
 
   return (
-    <form action={action} className="card p-5">
+    <form ref={formRef} action={action} className="card p-5">
       <input type="hidden" name="assignmentId" value={assignmentId} />
       <h2 className="font-display text-lg font-bold">{existingText ? "Update your submission" : "Your submission"}</h2>
       <p className="mt-1 text-sm text-muted">Type your answer, attach a file, or pick it straight from Google Drive.</p>

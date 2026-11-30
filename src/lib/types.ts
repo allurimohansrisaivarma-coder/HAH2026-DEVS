@@ -75,6 +75,7 @@ export interface AiGradeResult {
   provider: string;
   model: string;
   gradedAt: string;
+  injectionFlag?: boolean; // answer contained instructions aimed at the grader
 }
 
 export interface FinalGrade {

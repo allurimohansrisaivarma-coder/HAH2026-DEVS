@@ -13,7 +13,7 @@ import { gradeSubmission } from "../src/lib/ai";
 import { buildSeed } from "../src/lib/seed";
 import type { AiGradeResult } from "../src/lib/types";
 
-if (fs.existsSync(".env.local")) process.loadEnvFile(".env.local");
+for (const f of [".env.local", ".env"]) if (fs.existsSync(f)) process.loadEnvFile(f);
 
 type Item = { id: string; teacher_score: number | null; answer: string };
 const dir = path.join(process.cwd(), "eval");

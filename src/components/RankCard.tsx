@@ -14,28 +14,28 @@ export function RankCard({ theme, movement, scope }: { theme: Theme; movement?: 
       style={{ background: `linear-gradient(135deg, ${theme.accent}, #14162b 120%)` }}
     >
       <div className="grid-stripes pointer-events-none absolute inset-0" />
-      <div className="relative flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <div className="text-xs font-semibold uppercase tracking-widest text-white/75">
+      <div className="relative flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <div className="truncate text-[11px] font-semibold uppercase tracking-widest text-white/75 sm:text-xs">
             {theme.emoji} {theme.name} · {scope}
           </div>
-          <div className="font-display mt-2 text-4xl font-bold sm:text-5xl">{tier.name}</div>
-          <div className="mt-1 text-sm text-white/80">
+          <div className="font-display mt-2 text-3xl font-bold leading-tight sm:text-5xl">{tier.name}</div>
+          <div className="mt-1 text-xs text-white/80 sm:text-sm">
             {next ? `${prog.toNext} rating pts to ${next.name}` : "Top tier reached 🎉"}
           </div>
         </div>
-        <div className="text-right">
-          <div className="font-display text-5xl font-bold leading-none sm:text-6xl">{theme.position(now.position)}</div>
-          <div className="mt-1 text-sm text-white/80">
+        <div className="shrink-0 text-right">
+          <div className="font-display text-4xl font-bold leading-none sm:text-6xl">{theme.position(now.position)}</div>
+          <div className="mt-1 text-xs text-white/80 sm:text-sm">
             {now.seasonPts} {theme.pointsLabel}
           </div>
-          {before && positionsGained !== 0 && (
-            <div className={`chip mt-2 ${positionsGained > 0 ? "bg-white text-emerald-700" : "bg-white/20 text-white"}`}>
-              {positionsGained > 0 ? "▲" : "▼"} {Math.abs(positionsGained)} since yesterday ({theme.position(before.position)})
-            </div>
-          )}
         </div>
       </div>
+      {before && positionsGained !== 0 && (
+        <div className={`chip relative mt-3 ${positionsGained > 0 ? "bg-white text-emerald-700" : "bg-white/20 text-white"}`}>
+          {positionsGained > 0 ? "▲" : "▼"} {Math.abs(positionsGained)} place{Math.abs(positionsGained) > 1 ? "s" : ""} since yesterday (was {theme.position(before.position)})
+        </div>
+      )}
 
       <div className="relative mt-5">
         <div className="flex justify-between text-[11px] font-semibold uppercase tracking-wider text-white/70">
