@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# app data (demo DB + uploaded submissions)
+/data/
+
+!.env.example
