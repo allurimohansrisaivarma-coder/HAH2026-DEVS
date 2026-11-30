@@ -10,7 +10,10 @@ export interface User {
   themeId: string;
   showOnLeaderboard: boolean;
   courseIds: string[];
-  grade?: string; // e.g. "Grade 11" or "Year 2, B.E. CS"
+  grade?: string; // e.g. "Grade 11 · Section A"
+  username?: string;
+  className?: string; // e.g. "Grade 11"
+  section?: string; // e.g. "A"
 }
 
 export type MaterialCategory =

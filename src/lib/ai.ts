@@ -2,17 +2,17 @@ import "server-only";
 import type { AiGradeResult, Assignment, CriterionResult } from "./types";
 
 /**
- * AI grader. Primary provider: Google Gemini. Fallback: xAI Grok.
+ * AI grader. Primary provider: Google Gemini. Fallback: Groq (OpenAI-compatible API).
  * Both are called over their REST APIs with keys from environment variables.
  * Free-tier friendly: one call per submission, only when the teacher clicks "Grade with AI",
  * and the result is stored so it is never re-requested by accident.
  */
 
 const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta";
-const XAI_BASE = "https://api.x.ai/v1";
+const GROQ_BASE = "https://api.groq.com/openai/v1";
+const GROQ_DEFAULT_MODEL = "openai/gpt-oss-120b";
 
 let resolvedGeminiModel: string | null = null;
-let resolvedXaiModel: string | null = null;
 
 export class AiError extends Error {}
 
@@ -114,29 +114,18 @@ async function callGemini(a: Assignment, answer: string): Promise<{ text: string
   throw new AiError(errors.join(" · "));
 }
 
-async function pickXaiModel(key: string): Promise<string> {
-  if (resolvedXaiModel) return resolvedXaiModel;
-  const res = await fetch(`${XAI_BASE}/models`, { headers: { authorization: `Bearer ${key}` } });
-  if (!res.ok) throw new AiError(`Grok: could not list models (${res.status})`);
-  const data = (await res.json()) as { data?: Array<{ id: string }> };
-  const ids = (data.data ?? []).map((m) => m.id).filter((id) => id.startsWith("grok") && !/image|vision|imagine|voice/.test(id));
-  if (!ids.length) throw new AiError("Grok: no usable model found");
-  ids.sort().reverse();
-  resolvedXaiModel = ids.find((id) => id.includes("mini") || id.includes("fast")) ?? ids[0];
-  return resolvedXaiModel;
-}
-
-async function callGrok(a: Assignment, answer: string): Promise<{ text: string; model: string }> {
-  const key = process.env.XAI_API_KEY;
-  if (!key) throw new AiError("XAI_API_KEY is not set");
-  const model = process.env.XAI_MODEL || (await pickXaiModel(key));
-  const res = await fetch(`${XAI_BASE}/chat/completions`, {
+async function callGroq(a: Assignment, answer: string): Promise<{ text: string; model: string }> {
+  const key = process.env.GROQ_API_KEY;
+  if (!key) throw new AiError("GROQ_API_KEY is not set");
+  const model = process.env.GROQ_MODEL || GROQ_DEFAULT_MODEL;
+  const res = await fetch(`${GROQ_BASE}/chat/completions`, {
     method: "POST",
     signal: AbortSignal.timeout(TIMEOUT_MS),
     headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
     body: JSON.stringify({
       model,
       temperature: 0.2,
+      max_tokens: 4000, // reasoning models need room before the JSON
       response_format: { type: "json_object" },
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
@@ -144,10 +133,10 @@ async function callGrok(a: Assignment, answer: string): Promise<{ text: string; 
       ],
     }),
   });
-  if (!res.ok) throw new AiError(`Grok ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  if (!res.ok) throw new AiError(`Groq ${res.status}: ${(await res.text()).slice(0, 200)}`);
   const data = (await res.json()) as { choices?: Array<{ message?: { content?: string } }> };
   const text = data.choices?.[0]?.message?.content ?? "";
-  if (!text) throw new AiError("Grok returned an empty response");
+  if (!text) throw new AiError("Groq returned an empty response");
   return { text, model };
 }
 
@@ -199,8 +188,8 @@ export async function gradeSubmission(a: Assignment, answer: string): Promise<Ai
   const errors: string[] = [];
   const providers: Array<[string, (a: Assignment, t: string) => Promise<{ text: string; model: string }>]> = [];
   if (process.env.GEMINI_API_KEY) providers.push(["Gemini", callGemini]);
-  if (process.env.XAI_API_KEY) providers.push(["Grok", callGrok]);
-  if (!providers.length) throw new AiError("No AI key configured. Add GEMINI_API_KEY or XAI_API_KEY to .env.local");
+  if (process.env.GROQ_API_KEY) providers.push(["Groq", callGroq]);
+  if (!providers.length) throw new AiError("No AI key configured. Add GEMINI_API_KEY or GROQ_API_KEY to .env");
 
   for (const [name, call] of providers) {
     try {

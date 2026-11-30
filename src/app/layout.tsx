@@ -6,7 +6,7 @@ const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin
 const display = Bricolage_Grotesque({ variable: "--font-display", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "GradeGrid",
+  title: "Ademic",
   description: "AI grading teachers can trust, with themed ranks students actually care about.",
 };
 

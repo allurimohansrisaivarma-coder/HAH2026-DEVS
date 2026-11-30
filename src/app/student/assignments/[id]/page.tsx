@@ -25,7 +25,7 @@ export default async function AssignmentPage({ params }: { params: Promise<{ id:
   const open = d.tone !== "late";
 
   return (
-    <Shell user={me}>
+    <Shell user={me} theme={theme}>
       <Link href={`/student/courses/${course.id}`} className="text-sm font-semibold text-muted">
         ← {course.name}
       </Link>

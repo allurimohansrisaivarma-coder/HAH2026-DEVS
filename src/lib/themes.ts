@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 export interface Tier {
   name: string;
   color: string; // hex
@@ -14,12 +16,63 @@ export interface Theme {
   position: (n: number) => string;
   pointsLabel: string;
   promoVerb: string;
+  // Look & feel for the whole app
+  ink: string; // deep shade used for dark surfaces
+  boardTitle: string;
+  boardStyle: "tower" | "table" | "ladder" | "list";
+  pattern: string; // CSS background for the header stripe
+  playerWord: string; // "Driver", "Player", ...
 }
 
 // Tier thresholds on the 0–120 "rating" scale (see points.ts)
 export const TIER_THRESHOLDS = [0, 78, 88, 96, 104];
 
-export const THEMES: Theme[] = [
+const LOOK: Record<string, Pick<Theme, "ink" | "boardTitle" | "boardStyle" | "pattern" | "playerWord">> = {
+  formula: {
+    ink: "#15151e",
+    boardTitle: "Drivers' Championship",
+    boardStyle: "tower",
+    pattern: "repeating-conic-gradient(#15151e 0 25%, #ffffff 0 50%) 0 0 / 12px 12px",
+    playerWord: "Driver",
+  },
+  football: {
+    ink: "#0b3d20",
+    boardTitle: "League Table",
+    boardStyle: "table",
+    pattern: "repeating-linear-gradient(90deg, #15803d 0 24px, #22a050 24px 48px)",
+    playerWord: "Player",
+  },
+  hoops: {
+    ink: "#3a1606",
+    boardTitle: "Conference Standings",
+    boardStyle: "table",
+    pattern: "repeating-linear-gradient(90deg, #ea580c 0 18px, #14162b 18px 20px)",
+    playerWord: "Player",
+  },
+  moto: {
+    ink: "#0b1a3a",
+    boardTitle: "Riders' Championship",
+    boardStyle: "tower",
+    pattern: "repeating-linear-gradient(-45deg, #1d4ed8 0 10px, #facc15 10px 20px)",
+    playerWord: "Rider",
+  },
+  esports: {
+    ink: "#1a0b33",
+    boardTitle: "Ranked Ladder",
+    boardStyle: "ladder",
+    pattern: "linear-gradient(90deg, #7c3aed, #ec4899, #22d3ee, #7c3aed)",
+    playerWord: "Player",
+  },
+  classic: {
+    ink: "#0b2e2a",
+    boardTitle: "Merit List",
+    boardStyle: "list",
+    pattern: "linear-gradient(90deg, #0f766e, #f59e0b)",
+    playerWord: "Scholar",
+  },
+};
+
+const BASE: Array<Omit<Theme, keyof (typeof LOOK)[string]>> = [
   {
     id: "formula",
     name: "Formula League",
@@ -129,6 +182,18 @@ export const THEMES: Theme[] = [
     promoVerb: "Reached",
   },
 ];
+
+export const THEMES: Theme[] = BASE.map((t) => ({ ...t, ...LOOK[t.id] }) as Theme);
+
+/** CSS variables that re-skin the whole interface for a theme. */
+export function themeVars(t: Theme): CSSProperties {
+  return {
+    "--brand": t.accent,
+    "--brand-soft": t.accentSoft,
+    "--brand-ink": t.ink,
+    "--page": `color-mix(in srgb, ${t.accentSoft} 55%, #f6f7fb)`,
+  } as CSSProperties;
+}
 
 export function getTheme(id: string | undefined): Theme {
   return THEMES.find((t) => t.id === id) ?? THEMES[0];

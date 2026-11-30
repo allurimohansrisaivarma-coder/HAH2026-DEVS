@@ -30,9 +30,12 @@ export async function logout() {
 
 export async function setTheme(themeId: string) {
   const me = await requireUser("student");
-  if (!THEMES.some((t) => t.id === themeId)) return;
+  const theme = THEMES.find((t) => t.id === themeId);
+  if (!theme) return;
   updateDB((db) => {
-    db.users.find((u) => u.id === me.id)!.themeId = themeId;
+    const u = db.users.find((x) => x.id === me.id)!;
+    u.themeId = themeId;
+    u.avatar = theme.emoji; // the avatar follows the league
   });
   revalidatePath("/", "layout");
 }
@@ -158,8 +161,8 @@ export type GradeState = { error?: string };
 
 export async function gradeWithAI(submissionId: string): Promise<GradeState> {
   const { s, a } = await teacherOwns(submissionId);
-  if (!process.env.GEMINI_API_KEY && !process.env.XAI_API_KEY)
-    return { error: "No AI key configured. Add GEMINI_API_KEY or XAI_API_KEY to .env.local and restart." };
+  if (!process.env.GEMINI_API_KEY && !process.env.GROQ_API_KEY)
+    return { error: "No AI key configured. Add GEMINI_API_KEY or GROQ_API_KEY to .env and restart." };
   try {
     const result = await gradeSubmission(a, s.text);
     updateDB((db) => {

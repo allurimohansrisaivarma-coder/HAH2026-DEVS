@@ -41,7 +41,7 @@ export default async function TeacherHome() {
                 const pending = toReview.filter((s) => ca.some((a) => a.id === s.assignmentId)).length;
                 const students = db.users.filter((u) => u.role === "student" && u.courseIds.includes(c.id)).length;
                 return (
-                  <Link key={c.id} href={`/teacher/courses/${c.id}`} className="card p-4 transition hover:-translate-y-0.5 hover:shadow-md">
+                  <Link key={c.id} href={`/teacher/courses/${c.id}`} className="card p-4 lift">
                     <div className="flex items-center gap-3">
                       <span className="grid h-11 w-11 place-items-center rounded-xl text-xl" style={{ background: `${c.color}18` }}>
                         {c.icon}

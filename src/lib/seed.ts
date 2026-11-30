@@ -88,6 +88,9 @@ export function buildSeed(): DB {
       showOnLeaderboard: show ?? true,
       courseIds,
       grade: "Grade 11 · Section A",
+      username: name.toLowerCase().replace(/\s+/g, "."),
+      className: "Grade 11",
+      section: "A",
     })),
   ];
 

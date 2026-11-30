@@ -30,7 +30,7 @@ export default async function CoursePage({ params }: { params: Promise<{ id: str
     .sort((a, b) => b.deadline.localeCompare(a.deadline));
 
   return (
-    <Shell user={me}>
+    <Shell user={me} theme={theme}>
       <Link href="/student" className="text-sm font-semibold text-muted">
         ← Home
       </Link>
@@ -59,7 +59,7 @@ export default async function CoursePage({ params }: { params: Promise<{ id: str
             <h2 className="font-display mb-3 text-lg font-bold">Course materials</h2>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {course.materials.map((m) => (
-                <a key={m.category} href={m.driveUrl} target="_blank" rel="noreferrer" className="card p-4 transition hover:-translate-y-0.5 hover:shadow-md">
+                <a key={m.category} href={m.driveUrl} target="_blank" rel="noreferrer" className="card p-4 lift">
                   <div className="text-2xl">{FOLDER_ICON[m.category]}</div>
                   <div className="mt-2 text-sm font-semibold">{m.category}</div>
                   <div className="mt-0.5 flex items-center gap-1 text-xs text-muted">

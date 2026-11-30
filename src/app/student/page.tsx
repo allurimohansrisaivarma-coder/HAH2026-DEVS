@@ -34,8 +34,12 @@ export default async function StudentHome() {
   return (
     <Shell user={me} active="/student">
       <div className="mb-5">
-        <h1 className="font-display text-2xl font-bold sm:text-3xl">Hey {me.name.split(" ")[0]} {me.avatar}</h1>
-        <p className="text-sm text-muted">{me.grade} · Term 1 · 2026–27</p>
+        <h1 className="font-display rise text-2xl font-bold sm:text-3xl">
+          Hey {me.name.split(" ")[0]} <span className="pop inline-block">{theme.emoji}</span>
+        </h1>
+        <p className="text-sm text-muted">
+          {me.grade} · Term 1 · 2026–27 · <span className="font-semibold text-brand">{theme.name}</span>
+        </p>
       </div>
 
       <div className="grid gap-5 lg:grid-cols-3">
@@ -54,7 +58,7 @@ export default async function StudentHome() {
                 const teacher = db.users.find((u) => u.id === c.teacherId);
                 const next = upcoming.find((a) => a.courseId === c.id);
                 return (
-                  <Link key={c.id} href={`/student/courses/${c.id}`} className="card group p-4 transition hover:-translate-y-0.5 hover:shadow-md">
+                  <Link key={c.id} href={`/student/courses/${c.id}`} className="card group p-4 lift">
                     <div className="flex items-start gap-3">
                       <span className="grid h-11 w-11 place-items-center rounded-xl text-xl" style={{ background: `${c.color}18` }}>
                         {c.icon}
