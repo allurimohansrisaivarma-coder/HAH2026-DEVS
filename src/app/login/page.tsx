@@ -5,6 +5,9 @@ import { readDB } from "@/lib/db";
 import { getTheme } from "@/lib/themes";
 import { login } from "../actions";
 
+// Reads live demo data (each student's current league), so render per request.
+export const dynamic = "force-dynamic";
+
 const FEATURES = [
   { icon: "sparkles", title: "AI drafts, teacher decides", text: "Rubric-based grades with quoted evidence. Nothing reaches a student until a teacher approves it." },
   { icon: "trophy", title: "Your league, your season", text: "F1, football, hoops, moto, esports or classic. Points reward consistency and improvement." },

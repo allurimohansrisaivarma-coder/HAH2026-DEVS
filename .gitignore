@@ -44,3 +44,10 @@ next-env.d.ts
 /data/
 
 !.env.example
+
+# editor / OS / local tooling
+.vscode/
+.idea/
+.claude/
+Thumbs.db
+*.log

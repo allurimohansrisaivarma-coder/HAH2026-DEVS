@@ -131,6 +131,8 @@ cp .env.example .env           # then add GEMINI_API_KEY and/or GROQ_API_KEY
 npm run dev                    # http://localhost:3000
 ```
 
+Production build: `npm run build` then `npm start`. The demo data is created on first run in `data/db.json` (git-ignored). Delete that file, or use *Reset demo data* on the teacher dashboard, to start fresh.
+
 Sign in with a demo account on the login page:
 - **Ms. Fatima Rahman** (teacher): Physics 11-A and Computer Science 11-A
 - **Aarav Mehta** (student, Formula League), plus other students with other themes
