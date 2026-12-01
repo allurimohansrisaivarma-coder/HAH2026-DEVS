@@ -6,7 +6,7 @@
 <title>Ademic · Team Devs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,800;1,900&family=Poppins:wght@600;800&display=swap" rel="stylesheet" />
 <style>
   :root {
     --ink: #14162b; --muted: #5b6075; --line: #e6e8f0; --paper: #f6f7fb;
@@ -76,6 +76,30 @@
   .video-wrap .play { display: none; }
   code { font-family: ui-monospace, Consolas, monospace; background: #eef0f6; padding: 3px 10px; border-radius: 8px; font-size: .9em; }
 
+  /* Thank-you slide: Hack After Hours night sky (after the ACM-W BPDC event page) */
+  .hah { background: #050208; color: #f6efe6; padding: 0; }
+  .hah::before { display: none; }
+  .hah { background-image:
+      radial-gradient(1.6px 1.6px at 40px 60px, #fff 60%, transparent), radial-gradient(1.2px 1.2px at 150px 120px, #fff 60%, transparent),
+      radial-gradient(1px 1px at 90px 200px, #fff 60%, transparent), radial-gradient(2px 2px at 220px 30px, #fff 60%, transparent),
+      radial-gradient(1.1px 1.1px at 260px 170px, #fff 60%, transparent), radial-gradient(1.4px 1.4px at 300px 260px, #fff 60%, transparent),
+      radial-gradient(ellipse 70% 55% at 50% 55%, rgba(120, 70, 150, .28), transparent 70%);
+    background-size: 320px 290px, 320px 290px, 320px 290px, 320px 290px, 320px 290px, 320px 290px, 100% 100%; background-color: #050208; }
+  .hah-grid { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hah-glow { position: absolute; left: 50%; top: 46%; width: 1100px; height: 620px; transform: translate(-50%, -50%); background: radial-gradient(ellipse, rgba(5,2,8,.92) 30%, rgba(5,2,8,0) 70%); }
+  .hah-wrap { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-bottom: 40px; }
+  .hah-kicker { font-family: Poppins, sans-serif; font-weight: 800; font-size: 30px; letter-spacing: .06em; text-transform: uppercase; background: linear-gradient(#e63b3b, #f4922b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .chrome { font-family: "Playfair Display", serif; font-style: italic; font-weight: 900; font-size: 210px; line-height: .86; letter-spacing: .01em; text-transform: uppercase; margin-top: 22px;
+    background: linear-gradient(180deg, #ffffff 0%, #dfe4f5 32%, #8f97b8 50%, #f3f5ff 62%, #aab2cf 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 10px rgba(205, 215, 255, .45)) drop-shadow(0 0 34px rgba(170, 160, 255, .25)); }
+  .hah-sub { margin-top: 30px; font-size: 34px; font-weight: 600; color: #f6efe6; opacity: .92; }
+  .spark { position: absolute; color: #fff; text-shadow: 0 0 8px #fff, 0 0 22px #cfd6ff, 0 0 40px #a5b4fc; line-height: 1; }
+  .hah-cards { display: grid; grid-template-columns: repeat(3, 400px); gap: 28px; margin-top: 56px; }
+  .glass { text-align: left; padding: 24px 28px; border-radius: 22px; background: linear-gradient(135deg, rgba(60, 20, 30, .72), rgba(20, 8, 16, .72)); border: 1px solid rgba(230, 59, 59, .35); box-shadow: 0 20px 50px -24px rgba(230, 59, 59, .45); backdrop-filter: blur(6px); }
+  .hah-label { font-family: Poppins, sans-serif; font-weight: 800; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; background: linear-gradient(#e63b3b, #f4922b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hah-big { margin-top: 6px; font-size: 34px; font-weight: 800; color: #f6efe6; }
+  .hah-small { margin-top: 4px; font-size: 19px; color: rgba(246, 239, 230, .72); line-height: 1.4; }
+  .hah-credits { position: absolute; left: 0; right: 0; bottom: 30px; text-align: center; font-size: 15px; color: rgba(246, 239, 230, .5); padding: 0 120px; }
   /* Screen presenting mode: one slide at a time, scaled to fit */
   @media screen {
     body { height: 100vh; overflow: hidden; }
@@ -350,32 +374,56 @@
   <div class="foot"><span><b>Ademic</b> · Team Devs</span><span>Hack After Hours 2026 · EdTech</span></div>
 </section>
 
-<!-- 11 · Team -->
-<section class="slide dark">
-  <div style="display:grid; grid-template-columns: 1.2fr 1fr; gap:80px; height:100%; align-items:center;">
-    <div>
-      <div class="kicker" style="color:#c7d2fe">Team Devs</div>
-      <h1 style="font-size:120px; font-weight:800; line-height:.95;">Thank you.</h1>
-      <p style="font-size:36px; margin-top:28px; opacity:.85; line-height:1.4;">AI drafts. Teachers decide.<br />Students climb.</p>
-      <div class="card" style="margin-top:44px; background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.15); color:#fff; box-shadow:none;">
-        <div style="display:flex; align-items:center; gap:22px;">
-          <div style="width:76px;height:76px;border-radius:22px;background:#fff;color:var(--brand);display:grid;place-items:center;font:800 38px 'Bricolage Grotesque'">M</div>
-          <div><div style="font-size:32px; font-weight:800;">Mohan</div><div style="font-size:22px; opacity:.75;">Product, design, full-stack, AI, pitch</div></div>
-        </div>
+<!-- 11 · Thank you (Hack After Hours night-sky theme, after ACM-W BPDC's event page) -->
+<section class="slide hah">
+  <svg class="hah-grid" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="hahg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#b3123f" />
+        <stop offset=".55" stop-color="#e63b3b" />
+        <stop offset="1" stop-color="#f4922b" />
+      </linearGradient>
+    </defs>
+    <g fill="none" stroke="url(#hahg)" stroke-width="2.4" opacity=".62">
+      <path d="M960 -60 L960 1140" />
+      <path d="M760 -60 Q700 540 760 1140" /><path d="M1160 -60 Q1220 540 1160 1140" />
+      <path d="M560 -60 Q430 540 560 1140" /><path d="M1360 -60 Q1490 540 1360 1140" />
+      <path d="M350 -60 Q150 540 350 1140" /><path d="M1570 -60 Q1770 540 1570 1140" />
+      <path d="M130 -60 Q-140 540 130 1140" /><path d="M1790 -60 Q2060 540 1790 1140" />
+      <path d="M-60 120 Q960 -40 1980 120" /><path d="M-60 330 Q960 250 1980 330" />
+      <path d="M-60 540 L1980 540" />
+      <path d="M-60 750 Q960 830 1980 750" /><path d="M-60 960 Q960 1120 1980 960" />
+    </g>
+  </svg>
+  <div class="hah-glow"></div>
+  <span class="spark" style="left:640px; top:268px; font-size:46px">✦</span>
+  <span class="spark" style="left:1318px; top:356px; font-size:30px">✦</span>
+  <span class="spark" style="left:1245px; top:520px; font-size:54px">✦</span>
+  <span class="spark" style="left:585px; top:610px; font-size:26px">✦</span>
+
+  <div class="hah-wrap">
+    <div class="hah-kicker">ACM W BPDC · Hack After Hours 2026</div>
+    <h1 class="chrome">Thank<br />You</h1>
+    <p class="hah-sub">AI drafts. Teachers decide. Students climb.</p>
+    <div class="hah-cards">
+      <div class="glass">
+        <div class="hah-label">Team Devs</div>
+        <div class="hah-big">Mohan</div>
+        <div class="hah-small">Product, design, full-stack, AI, pitch</div>
       </div>
-      <p style="margin-top:28px; font-size:22px; opacity:.7;">Repo: <b style="color:#fff">hah26-devs</b> · README covers setup, AI, tests and credits</p>
-    </div>
-    <div style="font-size:21px; line-height:1.7; opacity:.8;">
-      <div class="pill" style="background:rgba(255,255,255,.12); color:#fff; margin-bottom:16px;">Built with · credits</div>
-      <div>Google Gemini API · Groq API (gpt-oss-120b)</div>
-      <div>Google Drive API + Google Picker</div>
-      <div>Next.js · React · Tailwind CSS (MIT)</div>
-      <div>unpdf (MIT) · tsx (MIT)</div>
-      <div>Plus Jakarta Sans · Bricolage Grotesque (OFL)</div>
-      <div style="margin-top:16px; opacity:.7;">Fictional school and students. No real student data.</div>
+      <div class="glass">
+        <div class="hah-label">Project</div>
+        <div class="hah-big">Ademic</div>
+        <div class="hah-small">EdTech / Future of Learning · repo hah26-devs</div>
+      </div>
+      <div class="glass">
+        <div class="hah-label">Up next</div>
+        <div class="hah-big">Questions?</div>
+        <div class="hah-small">Happy to show any part of the app live</div>
+      </div>
     </div>
   </div>
-  <div class="stripe"><span style="background:repeating-conic-gradient(#15151e 0 25%, #fff 0 50%) 0 0/14px 14px"></span><span style="background:repeating-linear-gradient(90deg,#15803d 0 24px,#22a050 24px 48px)"></span><span style="background:repeating-linear-gradient(90deg,#ea580c 0 18px,#14162b 18px 20px)"></span><span style="background:repeating-linear-gradient(-45deg,#1d4ed8 0 10px,#facc15 10px 20px)"></span><span style="background:linear-gradient(90deg,#7c3aed,#22d3ee)"></span><span style="background:#0f766e"></span></div>
+  <div class="hah-credits">Built with Google Gemini API · Groq (gpt-oss-120b) · Google Drive API &amp; Picker · Next.js · React · Tailwind CSS · unpdf · tsx · Plus Jakarta Sans, Bricolage Grotesque, Playfair Display, Poppins (OFL) · Fictional school, no real student data</div>
 </section>
 
 <div class="hint">← → to move · F for full screen</div>
