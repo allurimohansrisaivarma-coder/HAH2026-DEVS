@@ -66,14 +66,23 @@ function saveSubmission(sub: Omit<Submission, "id" | "status" | "submittedAt">) 
   });
 }
 
+/** Same rules for every submit path: enrolled, before the deadline, not graded yet. */
+function submitBlocked(db: ReturnType<typeof readDB>, assignmentId: string, me: { id: string; courseIds: string[] }): string | null {
+  const a = db.assignments.find((x) => x.id === assignmentId);
+  if (!a || !me.courseIds.includes(a.courseId)) return "Assignment not found.";
+  if (Date.now() > new Date(a.deadline).getTime()) return "The deadline has passed. This assignment is closed.";
+  if (db.submissions.some((s) => s.assignmentId === a.id && s.studentId === me.id && s.status !== "submitted"))
+    return "This assignment has already been graded.";
+  return null;
+}
+
 export async function submitWork(_prev: SubmitState, formData: FormData): Promise<SubmitState> {
   const me = await requireUser("student");
   const assignmentId = String(formData.get("assignmentId"));
   const db = readDB();
   const a = db.assignments.find((x) => x.id === assignmentId);
-  if (!a) return { error: "Assignment not found." };
-  if (db.submissions.some((s) => s.assignmentId === a.id && s.studentId === me.id && s.status !== "submitted"))
-    return { error: "This assignment has already been graded." };
+  const blocked = submitBlocked(db, assignmentId, me);
+  if (blocked || !a) return { error: blocked ?? "Assignment not found." };
 
   const typed = String(formData.get("text") ?? "").trim();
   const file = formData.get("file");
@@ -104,8 +113,10 @@ export async function submitWork(_prev: SubmitState, formData: FormData): Promis
 /** Google Drive: freeze a copy of the picked file at submission time. */
 export async function submitFromDrive(assignmentId: string, fileId: string, fileName: string, mimeType: string, accessToken: string): Promise<SubmitState> {
   const me = await requireUser("student");
-  const a = readDB().assignments.find((x) => x.id === assignmentId);
-  if (!a) return { error: "Assignment not found." };
+  const db = readDB();
+  const a = db.assignments.find((x) => x.id === assignmentId);
+  const blocked = submitBlocked(db, assignmentId, me);
+  if (blocked || !a) return { error: blocked ?? "Assignment not found." };
   if (!/^[\w-]+$/.test(fileId)) return { error: "Invalid file." };
 
   const isGoogleDoc = mimeType === "application/vnd.google-apps.document";
@@ -128,6 +139,7 @@ export async function submitFromDrive(assignmentId: string, fileId: string, file
   }
   saveSubmission({ assignmentId: a.id, studentId: me.id, source: "drive", text, fileName, filePath: path.relative(process.cwd(), stored), driveFileId: fileId });
   revalidatePath(`/student/assignments/${a.id}`);
+  revalidatePath("/student");
   return { ok: true };
 }
 
@@ -163,6 +175,10 @@ export async function gradeWithAI(submissionId: string): Promise<GradeState> {
   const { s, a } = await teacherOwns(submissionId);
   if (!process.env.GEMINI_API_KEY && !process.env.GROQ_API_KEY)
     return { error: "No AI key configured. Add GEMINI_API_KEY or GROQ_API_KEY to .env and restart." };
+  const limit = Number(process.env.AI_DAILY_LIMIT || 20);
+  const { aiCalls } = readDB().meta;
+  if (aiCalls.date === new Date().toISOString().slice(0, 10) && aiCalls.count >= limit)
+    return { error: `Daily AI limit reached (${limit}). Grade this one by hand, or try again tomorrow.` };
   try {
     const result = await gradeSubmission(a, s.text);
     updateDB((db) => {
@@ -253,7 +269,8 @@ export async function createAssignment(formData: FormData) {
   const rubric: RubricCriterion[] = names
     .map((n, i) => ({ id: `c${i + 1}`, name: n.trim(), description: (descs[i] ?? "").trim(), maxScore: Math.max(1, Math.round(maxes[i] || 1)) }))
     .filter((c) => c.name);
-  if (!rubric.length) return;
+  const deadline = new Date(String(formData.get("deadline")));
+  if (!rubric.length || Number.isNaN(deadline.getTime())) return;
   const id = `${courseId}-${uid()}`;
   updateDB((d) => {
     d.assignments.push({
@@ -262,7 +279,7 @@ export async function createAssignment(formData: FormData) {
       title: String(formData.get("title") ?? "Untitled").trim(),
       description: String(formData.get("description") ?? "").trim(),
       rubric,
-      deadline: new Date(String(formData.get("deadline"))).toISOString(),
+      deadline: deadline.toISOString(),
       aiGrading: formData.get("aiGrading") === "on",
       createdAt: new Date().toISOString(),
     });
