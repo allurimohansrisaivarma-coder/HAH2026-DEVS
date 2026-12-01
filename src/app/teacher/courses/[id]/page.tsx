@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { setCourseTheme, updateMaterials } from "@/app/actions";
 import { Leaderboard } from "@/components/Leaderboard";
 import { Shell } from "@/components/Shell";
+import { SubmitButton } from "@/components/SubmitButton";
 import { readDB } from "@/lib/db";
 import { fmtDate } from "@/lib/format";
 import { computeStandings } from "@/lib/points";
@@ -73,7 +74,9 @@ export default async function TeacherCourse({ params }: { params: Promise<{ id: 
                 </label>
               ))}
             </div>
-            <button className="btn btn-ghost mt-3">Save links</button>
+            <div className="mt-3">
+              <SubmitButton className="btn btn-ghost">Save links</SubmitButton>
+            </div>
           </form>
         </div>
 
@@ -97,7 +100,9 @@ export default async function TeacherCourse({ params }: { params: Promise<{ id: 
                 ))}
               </select>
             </div>
-            <button className="btn btn-ghost mt-3 w-full">Save theme</button>
+            <div className="mt-3">
+              <SubmitButton className="btn btn-ghost w-full">Save theme</SubmitButton>
+            </div>
           </form>
 
           <section className="card overflow-hidden">

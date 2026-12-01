@@ -4,6 +4,7 @@ import { raiseAppeal } from "@/app/actions";
 import { GradeBreakdown } from "@/components/GradeBreakdown";
 import { RankCard } from "@/components/RankCard";
 import { Shell } from "@/components/Shell";
+import { SubmitButton } from "@/components/SubmitButton";
 import { SubmitPanel } from "@/components/SubmitPanel";
 import { readDB } from "@/lib/db";
 import { dueIn, fmtDate, pct, themeFor } from "@/lib/format";
@@ -102,7 +103,9 @@ export default async function AssignmentPage({ params }: { params: Promise<{ id:
                       ))}
                     </select>
                     <textarea name="reason" required rows={3} className="input" placeholder="Explain what you think was missed…" />
-                    <button className="btn btn-ghost">📨 Request re-check</button>
+                    <SubmitButton className="btn btn-ghost" pendingLabel="Sending…" doneLabel={null}>
+                      📨 Request re-check
+                    </SubmitButton>
                   </form>
                 )}
               </div>

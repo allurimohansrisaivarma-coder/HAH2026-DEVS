@@ -4,6 +4,22 @@
 
 Team **Devs** · Hack After Hours 2026 (ACM-W BPDC) · Track: **EdTech / Future of Learning**
 
+📽️ **Pitch deck:** [`pitch/Ademic-Devs-pitch.pdf`](pitch/Ademic-Devs-pitch.pdf) (the demo video is embedded as an attachment) · presentable version with the video inline: [`pitch/deck.html`](pitch/deck.html) · **Demo video:** [`pitch/demo.mp4`](pitch/demo.mp4)
+
+| Student home (laptop) | Standings: F1 timing tower |
+|---|---|
+| ![Student home](pitch/screens/laptop-student-home.png) | ![F1 standings](pitch/screens/laptop-standings-formula.png) |
+| **Teacher review with AI evidence** | **Prompt injection caught** |
+| ![AI evidence](pitch/screens/laptop-ai-evidence.png) | ![Injection flagged](pitch/screens/laptop-ai-injection.png) |
+
+<p align="center">
+  <img src="pitch/screens/phone-home.png" width="200" alt="Phone: home" />
+  <img src="pitch/screens/phone-standings.png" width="200" alt="Phone: football league table" />
+  <img src="pitch/screens/mobile-standings-esports.png" width="200" alt="Phone: esports ladder" />
+  <img src="pitch/screens/phone-profile.png" width="200" alt="Phone: profile and league picker" />
+</p>
+<p align="center"><sub>Phone screenshots taken on a real Android phone (Chrome) and with mobile emulation. More in <a href="pitch/screens">pitch/screens</a>.</sub></p>
+
 ---
 
 ## 1. The problem

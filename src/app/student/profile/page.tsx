@@ -1,5 +1,6 @@
 import { logout, setPrivacy } from "@/app/actions";
 import { Shell } from "@/components/Shell";
+import { SubmitButton } from "@/components/SubmitButton";
 import { LeaguePicker } from "@/components/ThemePicker";
 import { readDB } from "@/lib/db";
 import { computeStandings } from "@/lib/points";
@@ -88,7 +89,7 @@ export default async function Profile() {
               <span className="relative h-6 w-11 shrink-0 rounded-full bg-gray-300 transition after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:bg-brand peer-checked:after:translate-x-5" />
             </label>
             <p className="text-xs text-muted">Classmates only ever see nicknames. Real names and marks are visible only to you and your teachers.</p>
-            <button className="btn btn-primary">Save privacy</button>
+            <SubmitButton>Save privacy</SubmitButton>
           </form>
         </div>
 

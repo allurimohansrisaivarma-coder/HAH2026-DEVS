@@ -4,6 +4,7 @@ import { readDB } from "@/lib/db";
 import { computeStandings } from "@/lib/points";
 import { getTheme, themeVars, type Theme } from "@/lib/themes";
 import type { User } from "@/lib/types";
+import { Icon } from "./Icon";
 
 export const APP_NAME = "Ademic";
 
@@ -24,15 +25,15 @@ export function Logo({ small = false }: { small?: boolean }) {
 
 const NAV = {
   student: [
-    { href: "/student", label: "Home", icon: "🏠" },
-    { href: "/student/deadlines", label: "Deadlines", icon: "⏰" },
-    { href: "/student/leaderboard", label: "Standings", icon: "🏆" },
-    { href: "/student/profile", label: "Profile", icon: "👤" },
+    { href: "/student", label: "Home", icon: "home" },
+    { href: "/student/deadlines", label: "Deadlines", icon: "clock" },
+    { href: "/student/leaderboard", label: "Standings", icon: "trophy" },
+    { href: "/student/profile", label: "Profile", icon: "user" },
   ],
   teacher: [
-    { href: "/teacher", label: "Home", icon: "🏠" },
-    { href: "/teacher/appeals", label: "Appeals", icon: "📨" },
-    { href: "/teacher/assignments/new", label: "New task", icon: "➕" },
+    { href: "/teacher", label: "Home", icon: "home" },
+    { href: "/teacher/appeals", label: "Appeals", icon: "inbox" },
+    { href: "/teacher/assignments/new", label: "New task", icon: "plus" },
   ],
 };
 
@@ -47,7 +48,10 @@ export function Shell({ user, children, active, theme: override }: { user: User;
 
   return (
     <div className="themed-page min-h-dvh pb-20 md:pb-0" style={theme ? themeVars(theme) : undefined}>
-      <header className="sticky top-0 z-20 bg-white/85 backdrop-blur">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 focus:shadow">
+        Skip to content
+      </a>
+      <header className="sticky top-0 z-20 border-b border-line/60 bg-white/80 backdrop-blur-lg">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4">
           <Link href="/" aria-label={`${APP_NAME} home`}>
             <Logo small />
@@ -58,8 +62,10 @@ export function Shell({ user, children, active, theme: override }: { user: User;
               <Link
                 key={n.href}
                 href={n.href}
-                className={`rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${active === n.href ? "bg-brand-soft text-brand" : "text-muted hover:bg-brand-soft/60 hover:text-foreground"}`}
+                aria-current={active === n.href ? "page" : undefined}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${active === n.href ? "bg-brand-soft text-brand" : "text-muted hover:bg-brand-soft/60 hover:text-foreground"}`}
               >
+                <Icon name={n.icon} className="h-4 w-4" />
                 {n.label}
               </Link>
             ))}
@@ -89,27 +95,37 @@ export function Shell({ user, children, active, theme: override }: { user: User;
             </Link>
             {user.role === "teacher" && (
               <form action={logout}>
-                <button className="btn btn-ghost px-3 py-1.5 text-xs">Sign out</button>
+                <button className="btn btn-ghost px-3 py-1.5 text-xs" aria-label="Sign out">
+                  <Icon name="logout" className="h-4 w-4" />
+                  <span className="hidden sm:inline">Sign out</span>
+                </button>
               </form>
             )}
           </div>
         </div>
         <div className="h-1.5 w-full" style={{ background: theme ? theme.pattern : "linear-gradient(90deg, #4f46e5, #ec4899)" }} />
       </header>
-      <main className="mx-auto max-w-6xl px-4 py-6">{children}</main>
+      <main id="main" className="page-enter mx-auto max-w-6xl px-4 py-6">{children}</main>
+      <footer className="mx-auto hidden max-w-6xl px-4 pb-8 text-xs text-muted md:block">
+        {APP_NAME} · AI drafts, teachers decide · Northstar Academy
+      </footer>
       <nav
-        className="fixed inset-x-0 bottom-0 z-20 grid border-t border-line bg-white/95 backdrop-blur md:hidden"
+        className="fixed inset-x-0 bottom-0 z-20 grid border-t border-line bg-white/90 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-16px_rgba(20,22,43,0.25)] backdrop-blur-lg md:hidden"
         style={{ gridTemplateColumns: `repeat(${nav.length}, 1fr)` }}
+        aria-label="Main"
       >
         {nav.map((n) => (
           <Link
             key={n.href}
             href={n.href}
-            className={`flex flex-col items-center gap-0.5 py-2 text-[11px] font-semibold transition-colors ${active === n.href ? "text-brand" : "text-muted"}`}
+            aria-current={active === n.href ? "page" : undefined}
+            className={`relative flex flex-col items-center gap-1 pb-2 pt-2.5 text-[11px] font-semibold transition-colors ${active === n.href ? "text-brand" : "text-muted"}`}
           >
-            <span className={`text-lg leading-none transition-transform ${active === n.href ? "scale-110" : ""}`}>{n.icon}</span>
+            <span className={`absolute top-0 h-0.5 w-8 rounded-full transition-all ${active === n.href ? "bg-brand" : "bg-transparent"}`} />
+            <span className={`grid h-7 w-12 place-items-center rounded-full transition-all ${active === n.href ? "bg-brand-soft" : ""}`}>
+              <Icon name={n.icon} className="h-5 w-5" />
+            </span>
             {n.label}
-            <span className={`h-1 w-5 rounded-full ${active === n.href ? "bg-brand" : "bg-transparent"}`} />
           </Link>
         ))}
       </nav>

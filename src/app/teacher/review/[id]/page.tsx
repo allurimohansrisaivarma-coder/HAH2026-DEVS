@@ -4,6 +4,7 @@ import { publishGrade, resolveAppeal } from "@/app/actions";
 import { AiGradeButton } from "@/components/AiGradeButton";
 import { Evidence } from "@/components/GradeBreakdown";
 import { Shell } from "@/components/Shell";
+import { SubmitButton } from "@/components/SubmitButton";
 import { readDB } from "@/lib/db";
 import { fmtDate } from "@/lib/format";
 import { requireUser } from "@/lib/session";
@@ -113,7 +114,9 @@ export default async function Review({ params }: { params: Promise<{ id: string 
             )}
             <div className="mt-4 flex items-center justify-between">
               <span className="text-xs text-muted">Out of {max}</span>
-              <button className="btn btn-primary">{appealMode ? "Resolve appeal" : s.status === "published" ? "Update grade" : "✓ Approve & publish"}</button>
+              <SubmitButton pendingLabel="Publishing…" doneLabel={null}>
+                {appealMode ? "Resolve appeal" : s.status === "published" ? "Update grade" : "✓ Approve & publish"}
+              </SubmitButton>
             </div>
           </form>
         </section>

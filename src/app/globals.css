@@ -214,7 +214,39 @@ body {
   font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
 
+/* Page enter + accessible focus + skeletons */
+.page-enter {
+  animation: rise 0.35s ease both;
+}
+::selection {
+  background: color-mix(in srgb, var(--brand) 25%, transparent);
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+select:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: 0.6rem;
+}
+.skeleton {
+  border-radius: 0.75rem;
+  background: linear-gradient(110deg, #eceef4 30%, #f6f7fb 50%, #eceef4 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+.card {
+  box-shadow: 0 1px 2px rgba(20, 22, 43, 0.04), 0 4px 16px -12px rgba(20, 22, 43, 0.12);
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .page-enter,
+  .skeleton,
   .rise,
   .rise-2,
   .rise-3,
