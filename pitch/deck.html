@@ -105,7 +105,7 @@
     body { height: 100vh; overflow: hidden; }
     .slide { position: absolute; left: 50%; top: 50%; transform-origin: center; display: none; }
     .slide.on { display: block; }
-    .hint { position: fixed; right: 16px; bottom: 12px; color: rgba(255,255,255,.5); font-size: 13px; }
+    .hint { position: fixed; right: 16px; bottom: 12px; color: rgba(255,255,255,.75); font-size: 13px; background: rgba(0,0,0,.55); padding: 6px 10px; border-radius: 8px; transition: opacity .6s; pointer-events: none; } .hint.gone { opacity: 0; }
   }
   @media print {
     html, body { background: none; }
@@ -209,7 +209,7 @@
       <p style="margin-top:30px; font-size:19px; color:rgba(255,255,255,.65); line-height:1.5;">Press play. The video is also at <b style="color:#fff">pitch/demo.mp4</b>.</p>
     </div>
   </div>
-  <div class="foot"><span><b>Ademic</b> · Team Devs</span><span>Live demo on stage · this video is the backup</span></div>
+  <div class="foot"><span><b>Ademic</b> · Team Devs</span><span>Recorded on the working prototype · 1:57</span></div>
 </section>
 
 <!-- 5 · Student experience -->
@@ -295,16 +295,16 @@
     </div>
     <div class="card" style="background:var(--ink); color:#fff; border:none;">
       <span class="pill" style="background:rgba(255,255,255,.12); color:#fff">How we tested it</span>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:22px;">
-        <div><div class="num">13/13</div><p style="font-size:18px; opacity:.75; margin-top:8px;">injection checks right: 2 attacks caught, 0 false alarms on 11 honest answers</p></div>
-        <div><div class="num">≤2/10</div><p style="font-size:18px; opacity:.75; margin-top:8px;">3 live Gemini runs on a weak answer demanding “full marks”: 2, 2, 1. Flagged 🛡️ every time</p></div>
-        <div><div class="num">5/5</div><p style="font-size:18px; opacity:.75; margin-top:8px;">AI quotes found verbatim on a strong answer (graded 10/10). Invented quotes in tests: all caught ⚠</p></div>
-        <div><div class="num">0</div><p style="font-size:18px; opacity:.75; margin-top:8px;">scores above a criterion's max after clamping (out-of-range model output)</p></div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px 22px; margin-top:16px;">
+        <div><div class="num" style="font-size:58px">13/13</div><p style="font-size:18px; opacity:.88; margin-top:8px;">injection checks right: 2 attacks caught, 0 false alarms on 11 honest answers</p></div>
+        <div><div class="num" style="font-size:58px">≤2/10</div><p style="font-size:18px; opacity:.88; margin-top:8px;">3 live Gemini runs on a weak answer demanding “full marks”: 2, 2, 1. Flagged 🛡️ every time</p></div>
+        <div><div class="num" style="font-size:58px">5/5</div><p style="font-size:18px; opacity:.88; margin-top:8px;">AI quotes found verbatim on a strong answer (graded 10/10). Invented quotes in tests: all caught ⚠</p></div>
+        <div><div class="num" style="font-size:58px">0</div><p style="font-size:18px; opacity:.88; margin-top:8px;">scores above a criterion's max after clamping (out-of-range model output)</p></div>
       </div>
-      <p style="font-size:18px; opacity:.7; margin-top:22px; line-height:1.45;">Teacher-agreement eval: 10-answer set in <code style="background:rgba(255,255,255,.12)">eval/</code>. <code style="background:rgba(255,255,255,.12)">npm run eval</code> reports mean error vs the teacher's marks.</p>
+      <p style="font-size:17px; opacity:.7; margin-top:14px; line-height:1.4;">Next: teacher-agreement check on 10 hand-marked answers (<code style="background:rgba(255,255,255,.12)">npm run eval</code>).</p>
     </div>
   </div>
-  <div class="flow" style="margin-top:26px; grid-template-columns: repeat(6, 1fr); gap:16px;">
+  <div class="flow" style="margin-top:22px; grid-template-columns: repeat(6, 1fr); gap:16px;">
     <div class="step" style="padding:22px"><b style="width:40px;height:40px;font-size:19px">1</b><h4 style="font-size:23px">Rubric + answer</h4></div>
     <div class="step" style="padding:22px"><b style="width:40px;height:40px;font-size:19px">2</b><h4 style="font-size:23px">Gemini → Groq</h4></div>
     <div class="step" style="padding:22px"><b style="width:40px;height:40px;font-size:19px">3</b><h4 style="font-size:23px">Clamp scores</h4></div>
@@ -419,7 +419,7 @@
       <div class="glass">
         <div class="hah-label">Up next</div>
         <div class="hah-big">Questions?</div>
-        <div class="hah-small">Happy to show any part of the app live</div>
+        <div class="hah-small">Happy to walk through any part of Ademic</div>
       </div>
     </div>
   </div>
@@ -449,6 +449,7 @@
     });
     addEventListener("click", (e) => { if (!e.target.closest("video, a")) show(i + (e.clientX > innerWidth / 3 ? 1 : -1)); });
     fit(); show(i);
+    setTimeout(() => document.querySelector(".hint")?.classList.add("gone"), 4000);
   })();
 </script>
 </body>
